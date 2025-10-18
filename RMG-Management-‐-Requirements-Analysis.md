@@ -234,38 +234,10 @@ builder.Services.AddDbContext<AppDBContext>(options =>
 
 Services work with either database implementation through `AppDBContext` abstraction.
 
----
-
-### 4. Interface Segregation Principle (ISP)
-
-Services implement only required operations.
-
-```csharp
-public interface ICreatable<T>
-{
-    Task<T> CreateAsync(T entity);
-}
-
-public interface IUpdatable<T>
-{
-    Task<T> UpdateAsync(T entity);
-}
-
-public interface IExportable
-{
-    Task<byte[]> ExportAsync();
-}
-
-public class TruckService : ICreatable<TruckDto>, IUpdatable<TruckDto>
-{
-    public async Task<TruckResponseDto> CreateTruckAsync(TruckDto dto) { }
-    public async Task<bool> UpdateTruckAsync(Guid id, TruckDto dto) { }
-}
-```
 
 ---
 
-### 5. Dependency Inversion Principle (DIP)
+### 4. Dependency Inversion Principle (DIP)
 
 Controllers depend on service abstractions.
 
