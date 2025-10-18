@@ -488,7 +488,7 @@ classDiagram
 
 ---
 
-## System Workflow
+## System Sequence Flow
 
 ```mermaid
 sequenceDiagram
