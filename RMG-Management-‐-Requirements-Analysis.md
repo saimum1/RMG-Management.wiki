@@ -389,61 +389,17 @@ public class DeliveryChallanHeaderCreation : BaseDocument
 
 ---
 
-### 4. Polymorphism
 
-Different implementations of same interface.
-
-```csharp
-public interface IReportGenerator
-{
-    Task<byte[]> GenerateReport(Guid entityId);
-}
-
-public class GatepassReportGenerator : IReportGenerator
-{
-    public async Task<byte[]> GenerateReport(Guid gatepassId)
-    {
-        // Generate gatepass PDF
-    }
-}
-
-public class DeliveryChallanReportGenerator : IReportGenerator
-{
-    public async Task<byte[]> GenerateReport(Guid challanId)
-    {
-        // Generate delivery challan Excel
-    }
-}
-
-// Runtime polymorphism
-IDatabaseProvider provider = useMySQL 
-    ? new MySqlProvider() 
-    : new SqlServerProvider();
-provider.Configure(optionsBuilder, connectionString);
-```
-
----
 
 ## Design Patterns
 
-### 1. Repository Pattern
 
-```csharp
-public interface IRepository<T>
-{
-    Task<T> GetByIdAsync(Guid id);
-    Task<List<T>> GetAllAsync();
-    Task<T> AddAsync(T entity);
-    Task UpdateAsync(T entity);
-    Task DeleteAsync(Guid id);
-}
-```
 
 **Application**: Services use `AppDBContext` directly as repository implementation through Entity Framework Core.
 
 ---
 
-### 2. Service Layer Pattern
+### 1. Service Layer Pattern
 
 ```csharp
 public class TemplateService
@@ -474,25 +430,6 @@ public class TemplateService
 
 ---
 
-### 3. Factory Pattern
-
-```csharp
-public class DocumentFactory
-{
-    public IDocument CreateDocument(string type)
-    {
-        return type.ToLower() switch
-        {
-            "gatepass" => new GatepassDocument(),
-            "challan" => new DeliveryChallanDocument(),
-            "packaging" => new PackagingListDocument(),
-            _ => throw new ArgumentException($"Unknown document type: {type}")
-        };
-    }
-}
-```
-
----
 
 ## Class Diagram
 
