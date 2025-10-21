@@ -218,6 +218,103 @@ Traditional gate management faces:
 
 </div>
 
+
+---
+
+
+## OOP Principles
+
+### 1. Encapsulation
+
+Data and methods bundled within classes with controlled access.
+
+```csharp
+public class GatepassHeader
+{
+    public Guid Id { get; set; }
+    public string GatePassNo { get; set; }
+    public DateTime Date { get; set; }
+    public string CompanyName { get; set; }
+    public string TruckNo { get; set; }
+    public string DriverName { get; set; }
+    public string DriverPhone { get; set; }
+}
+
+public class DeclarationSetting
+{
+    private string _questionsJson;
+    
+    public Guid Id { get; set; }
+    public string CompanyName { get; set; }
+    public DateTime CreatedAt { get; set; }
+    
+    public List<string> GetQuestions()
+    {
+        return JsonSerializer.Deserialize<List<string>>(_questionsJson) ?? new List<string>();
+    }
+    
+    public void SetQuestions(List<string> questions)
+    {
+        _questionsJson = JsonSerializer.Serialize(questions);
+    }
+}
+```
+
+---
+
+### 2. Abstraction
+
+Complex implementation details hidden behind interfaces.
+
+```csharp
+public abstract class BaseService<T>
+{
+    protected readonly AppDBContext _context;
+    protected readonly ILogger<T> _logger;
+    
+    protected BaseService(AppDBContext context, ILogger<T> logger)
+    {
+        _context = context;
+        _logger = logger;
+    }
+    
+    public abstract Task<List<T>> GetAllAsync();
+    public abstract Task<T> GetByIdAsync(Guid id);
+}
+```
+
+**Application**: TemplateService abstracts Excel generation complexity, exposing simple methods for template operations.
+
+---
+
+### 3. Inheritance
+
+Common functionality shared through base classes.
+
+```csharp
+public class BaseDocument
+{
+    public Guid Id { get; set; }
+    public string DocumentNo { get; set; }
+    public DateTime DocumentDate { get; set; }
+    public DateTime CreatedAt { get; set; }
+    public DateTime UpdatedAt { get; set; }
+}
+
+public class GatepassHeader : BaseDocument
+{
+    public string CompanyName { get; set; }
+    public string TruckNo { get; set; }
+}
+
+public class DeliveryChallanHeaderCreation : BaseDocument
+{
+    public string ChallanNo { get; set; }
+    public string ExistingTruckNo { get; set; }
+}
+```
+
+
 ---
 
 ## System design
@@ -367,99 +464,6 @@ builder.Services.AddScoped<TruckService>();
 
 ---
 
-## OOP Principles
-
-### 1. Encapsulation
-
-Data and methods bundled within classes with controlled access.
-
-```csharp
-public class GatepassHeader
-{
-    public Guid Id { get; set; }
-    public string GatePassNo { get; set; }
-    public DateTime Date { get; set; }
-    public string CompanyName { get; set; }
-    public string TruckNo { get; set; }
-    public string DriverName { get; set; }
-    public string DriverPhone { get; set; }
-}
-
-public class DeclarationSetting
-{
-    private string _questionsJson;
-    
-    public Guid Id { get; set; }
-    public string CompanyName { get; set; }
-    public DateTime CreatedAt { get; set; }
-    
-    public List<string> GetQuestions()
-    {
-        return JsonSerializer.Deserialize<List<string>>(_questionsJson) ?? new List<string>();
-    }
-    
-    public void SetQuestions(List<string> questions)
-    {
-        _questionsJson = JsonSerializer.Serialize(questions);
-    }
-}
-```
-
----
-
-### 2. Abstraction
-
-Complex implementation details hidden behind interfaces.
-
-```csharp
-public abstract class BaseService<T>
-{
-    protected readonly AppDBContext _context;
-    protected readonly ILogger<T> _logger;
-    
-    protected BaseService(AppDBContext context, ILogger<T> logger)
-    {
-        _context = context;
-        _logger = logger;
-    }
-    
-    public abstract Task<List<T>> GetAllAsync();
-    public abstract Task<T> GetByIdAsync(Guid id);
-}
-```
-
-**Application**: TemplateService abstracts Excel generation complexity, exposing simple methods for template operations.
-
----
-
-### 3. Inheritance
-
-Common functionality shared through base classes.
-
-```csharp
-public class BaseDocument
-{
-    public Guid Id { get; set; }
-    public string DocumentNo { get; set; }
-    public DateTime DocumentDate { get; set; }
-    public DateTime CreatedAt { get; set; }
-    public DateTime UpdatedAt { get; set; }
-}
-
-public class GatepassHeader : BaseDocument
-{
-    public string CompanyName { get; set; }
-    public string TruckNo { get; set; }
-}
-
-public class DeliveryChallanHeaderCreation : BaseDocument
-{
-    public string ChallanNo { get; set; }
-    public string ExistingTruckNo { get; set; }
-}
-```
-
----
 
 
 
