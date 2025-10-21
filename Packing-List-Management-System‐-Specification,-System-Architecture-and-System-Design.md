@@ -220,7 +220,7 @@ Traditional gate management faces:
 
 ---
 
-## SOLID Principles Implementation
+## System design
 
 ### 1. Single Responsibility Principle (SRP)
 
