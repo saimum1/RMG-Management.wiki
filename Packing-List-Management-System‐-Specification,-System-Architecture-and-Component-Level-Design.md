@@ -220,7 +220,99 @@ Traditional gate management faces:
 
 
 ---
-## Component Level Design
+# **Component-Level Design Summary**
+
+Gatepass,Template ,DeclarationSettings,PakcingList these components are defined  how much functional part of the application (component) is structured, interacts with others, and manages its data and behavior by following the OOP and SOLID Principles.
+It defines the code modularity and maintainability.  
+
+Four components will follow the same skeleton and structures of classes and  code snippet which are illustrated below.
+
+
+
+## Class Diagram
+
+```mermaid
+classDiagram
+    class GatepassHeader {
+        +Guid Id
+        +string GatePassNo
+        +DateTime Date
+        +string CompanyName
+        +string TruckNo
+        +string DriverName
+        +string DriverPhone
+    }
+    
+    class DeliveryChallanHeaderCreation {
+        +Guid Id
+        +string ChallanNo
+        +string ExistingTruckNo
+        +DateTime InDate
+        +string DriverName
+        +DateTime OutDate
+        +decimal RentedAmount
+    }
+    
+    class PackagingList {
+        +Guid Id
+        +string PackageNo
+        +DateTime PackageDate
+        +Guid TemplateId
+        +Guid DeclarationSettingId
+        +string PackingDetailsJson
+        +List~PackingDetail~ GetPackingDetails()
+    }
+    
+    class Truck {
+        +Guid Id
+        +string TruckNumber
+        +string DriverName
+        +string DriverPhone
+        +string TruckLicense
+        +DateTime CreatedAt
+    }
+    
+    class Template {
+        +Guid Id
+        +string Name
+        +byte[] FileContent
+        +List~TemplateMapping~ Mappings
+    }
+    
+    class DeclarationSetting {
+        +Guid Id
+        +string CompanyName
+        +string QuestionsJson
+        +List~string~ GetQuestions()
+        +SetQuestions(questions)
+    }
+    
+    class GatepassService {
+        -AppDBContext context
+        +CreateGatepassAsync(dto)
+        +GetGatepassByIdAsync(id)
+        +DeleteGatepassAsync(id)
+        +SyncGatepassAsync(ids)
+    }
+    
+    class DeliveryChallanService {
+        -AppDBContext context
+        +CreateDeliveryChallanAsync(dto)
+        +GetDeliveryChallansAsync()
+        +DeleteDeliveryChallanAsync(id)
+    }
+    
+    GatepassHeader "1" --> "1" DeliveryChallanHeaderCreation
+    GatepassHeader "1" --> "1" Truck
+    DeliveryChallanHeaderCreation "1" --> "*" PackagingList
+    PackagingList "1" --> "1" Template
+    PackagingList "1" --> "1" DeclarationSetting
+    GatepassService --> GatepassHeader
+    DeliveryChallanService --> DeliveryChallanHeaderCreation
+    GatepassService --> DeliveryChallanService
+```
+
+---
 
 ## OOP Principles
 
@@ -504,91 +596,6 @@ public class TemplateService
 }
 ```
 
----
-
-
-## Class Diagram
-
-```mermaid
-classDiagram
-    class GatepassHeader {
-        +Guid Id
-        +string GatePassNo
-        +DateTime Date
-        +string CompanyName
-        +string TruckNo
-        +string DriverName
-        +string DriverPhone
-    }
-    
-    class DeliveryChallanHeaderCreation {
-        +Guid Id
-        +string ChallanNo
-        +string ExistingTruckNo
-        +DateTime InDate
-        +string DriverName
-        +DateTime OutDate
-        +decimal RentedAmount
-    }
-    
-    class PackagingList {
-        +Guid Id
-        +string PackageNo
-        +DateTime PackageDate
-        +Guid TemplateId
-        +Guid DeclarationSettingId
-        +string PackingDetailsJson
-        +List~PackingDetail~ GetPackingDetails()
-    }
-    
-    class Truck {
-        +Guid Id
-        +string TruckNumber
-        +string DriverName
-        +string DriverPhone
-        +string TruckLicense
-        +DateTime CreatedAt
-    }
-    
-    class Template {
-        +Guid Id
-        +string Name
-        +byte[] FileContent
-        +List~TemplateMapping~ Mappings
-    }
-    
-    class DeclarationSetting {
-        +Guid Id
-        +string CompanyName
-        +string QuestionsJson
-        +List~string~ GetQuestions()
-        +SetQuestions(questions)
-    }
-    
-    class GatepassService {
-        -AppDBContext context
-        +CreateGatepassAsync(dto)
-        +GetGatepassByIdAsync(id)
-        +DeleteGatepassAsync(id)
-        +SyncGatepassAsync(ids)
-    }
-    
-    class DeliveryChallanService {
-        -AppDBContext context
-        +CreateDeliveryChallanAsync(dto)
-        +GetDeliveryChallansAsync()
-        +DeleteDeliveryChallanAsync(id)
-    }
-    
-    GatepassHeader "1" --> "1" DeliveryChallanHeaderCreation
-    GatepassHeader "1" --> "1" Truck
-    DeliveryChallanHeaderCreation "1" --> "*" PackagingList
-    PackagingList "1" --> "1" Template
-    PackagingList "1" --> "1" DeclarationSetting
-    GatepassService --> GatepassHeader
-    DeliveryChallanService --> DeliveryChallanHeaderCreation
-    GatepassService --> DeliveryChallanService
-```
 
 ---
 
