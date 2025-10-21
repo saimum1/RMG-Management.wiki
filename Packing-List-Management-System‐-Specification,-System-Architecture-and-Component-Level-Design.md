@@ -272,7 +272,7 @@ sequenceDiagram
 - **QRCoder 1.6.0**: QR code generation
 - **Swashbuckle 6.6.2**: API documentation
 ---
-# **Component-Level Design Summary**
+# **Component-Level Design**
 
 Gatepass,Template ,DeclarationSettings,PakcingList these components are defined  how much functional part of the application (component) is structured, interacts with others, and manages its data and behavior by following the OOP and SOLID Principles.
 It defines the code modularity and maintainability.  
