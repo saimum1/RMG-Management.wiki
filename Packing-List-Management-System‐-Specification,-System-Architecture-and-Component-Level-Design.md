@@ -225,7 +225,7 @@ Traditional gate management faces:
 Gatepass,Template ,DeclarationSettings,PakcingList these components are defined  how much functional part of the application (component) is structured, interacts with others, and manages its data and behavior by following the OOP and SOLID Principles.
 It defines the code modularity and maintainability.  
 
-Four components will follow the same skeleton and structures of OOP and OOAD classes and  code snippet which are illustrated below.
+Four components will follow the same skeleton and structures (OOAD) of  classes and  code snippet. Which are illustrated below.
 
 
 
