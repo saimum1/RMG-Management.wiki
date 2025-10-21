@@ -1,4 +1,4 @@
-# Packing List Management System- Specification, System Architecture and System Design
+# Packing List Management System- Specification, System Architecture and Component Level Design
 
 ## Introduction
 
@@ -220,7 +220,7 @@ Traditional gate management faces:
 
 
 ---
-
+## Component Level Design
 
 ## OOP Principles
 
@@ -317,7 +317,7 @@ public class DeliveryChallanHeaderCreation : BaseDocument
 
 ---
 
-## System design
+## SOLID Principles
 
 ### 1. Single Responsibility Principle (SRP)
 
