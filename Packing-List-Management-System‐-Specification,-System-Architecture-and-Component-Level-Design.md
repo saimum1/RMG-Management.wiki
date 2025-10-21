@@ -231,6 +231,8 @@ Four components will follow the same skeleton and structures(OOAD) of  classes a
 
 ## Class Diagram
 
+code snippet below.
+
 ```mermaid
 classDiagram
     class GatepassHeader {
