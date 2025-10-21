@@ -1,14 +1,89 @@
-# RMG Management System - Requirements Analysis
+# Packing List Management System -Specification design
 
 ## Introduction
 
 RMG Management is a logistics system for delivery operations, packaging management, and gatepass processing. The system provides workflow automation from packaging creation to delivery tracking with PWA integration for QR code scanning.
 
-**System Objectives:**
-- Automate delivery challan and gate pass workflows
-- Enable real-time tracking through PWA
-- Support SQL Server and MySQL databases
-- Maintain scalability through SOLID principles
+**System features:**
+- Delivery Challan generation
+- Gate Pass generation
+- Packing List Template
+- Packing List Generation
+
+---
+
+
+*Packing List:*
+
+Vision: 
+Enable the RMG (Ready-Made Garments) shipping department to create, manage, and verify packing lists accurately and efficiently. The system ensures that carton details, SKU quantities, and buyer-wise shipment information are generated in a structured and traceable format.
+
+Business Rules:
+A Packing List contains multiple Carton Details (e.g., carton number, sizes, quantities, weights).
+Once a Packing List is approved, it becomes read-only and cannot be modified.
+Excel templates must follow the buyer’s standard format for export.
+
+Problem:
+Manual packing list preparation often leads to:
+Repeated data entry and formatting errors.
+Inconsistent carton numbering and quantity mismatches.
+Difficulty in tracking approved versions.
+Time wasted preparing buyer-specific Excel templates manually.
+
+Solution:
+Allowing users to input or import carton data directly from production outputs.
+Automatically generating structured lists in Excel/PDF templates.
+Ensuring validation for duplicate carton numbers and mismatched quantities.
+Providing status-based workflow (Draft → Review → Approved).
+Enabling digital approval and locking of finalized lists.
+
+*Delivery Challan generation:*
+
+Vision:
+To automate the process of generating Delivery Challans from approved Packing Lists, ensuring smooth and accurate dispatch operations with minimal manual effort.
+
+Business Rules:
+A Delivery Challan can only be created from an Approved Packing List.
+Each challan must include references to Truck/Vehicle information.
+Multiple Packing Lists can be combined under one Delivery Challan if the destination is the same.
+Each Delivery Challan must include unique serial numbers for traceability.
+System should generate both printable and digital versions for record-keeping.
+
+Problem:
+Paper-based errors and delayed approval cycles.
+Lack of integration between packing and dispatch workflows.
+
+Solution:
+Auto-fetching approved Packing List data (buyer, quantity, carton info).
+Generating challans with information.
+Linking challans with Gate Passes for seamless shipment tracking.
+Supporting digital signatures and approval workflows.
+Providing reports on dispatched vs pending challans.
+
+
+*Gate Pass generation:*
+
+Vision:
+Digitize and control gate movement by generating Gate Passes linked to approved Delivery Challans, ensuring security and transparency in outbound logistics.
+
+Business Rules:
+A Gate Pass can only be generated from an Approved Delivery Challan.
+Each gate pass must include Truck No, Driver Name, Contact, license.
+Only security-authorized personnel can mark a gate pass as Issued or Exited.
+Gate Pass numbers must be system-generated and unique.
+Gate Pass status changes are logged with timestamps and user info.
+
+Problem:
+Manual entry errors and missing driver/truck details.
+Unauthorized dispatches due to lack of gate-level validation.
+No record of vehicle movements.
+
+Solution:
+Including vehicle, driver, and security verification details.
+Allowing keeping records audit of gate entries/exits.
+Generating printed and digital passes with QR code for verification.
+Integrating with the Delivery Challan module to maintain end-to-end shipment traceability.
+
 
 ---
 
