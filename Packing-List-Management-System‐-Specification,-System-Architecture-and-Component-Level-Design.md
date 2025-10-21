@@ -192,6 +192,8 @@ Traditional gate management faces:
 
 </div>
 
+
+
 ### Component Relationships
 
 <div align="center">
@@ -219,6 +221,56 @@ Traditional gate management faces:
 </div>
 
 
+## System Sequence Flow
+
+```mermaid
+sequenceDiagram
+    actor User
+    participant PWA
+    participant GC as Gatepass API
+    participant DC as Delivery Challan API
+    participant DB as Database
+    
+    User->>DC: Create Delivery Challan
+    DC->>DB: Save Challan
+    DB-->>DC: Challan ID: 201
+    
+    User->>GC: Create Gate Pass (Challan 201)
+    GC->>DB: Save Gate Pass with QR
+    DB-->>GC: Gate Pass ID: 301
+    
+    User->>PWA: Scan QR Code (301)
+    PWA->>GC: Update Status "In Transit"
+    GC->>DC: Update Challan Status
+    DC->>DB: Update OutDate/OutTime
+    DB-->>DC: Updated
+    DC-->>GC: Confirmed
+    GC-->>PWA: Success
+    
+    User->>PWA: Scan at Destination
+    PWA->>GC: Update Status "Delivered"
+    GC->>DC: Mark Delivered
+    DC->>DB: Final Update
+```
+
+### Workflow Steps
+
+1. **Challan Creation**: User creates delivery challan with truck and packaging details
+2. **Gate Pass**: Gate pass generated with QR code linked to challan
+3. **QR Scan**: PWA scans QR at checkpoint, updates gate pass status
+4. **Cascade Update**: Gate pass update triggers delivery challan status change
+5. **Completion**: Final scan marks delivery complete
+
+---
+
+## Technical Stack
+
+- **.NET 8.0 Web API**: Backend framework
+- **Entity Framework Core 9.0**: ORM with SQL Server/MySQL support
+- **EPPlus 8.2.1**: Excel operations
+- **ClosedXML 0.95.1**: Excel generation
+- **QRCoder 1.6.0**: QR code generation
+- **Swashbuckle 6.6.2**: API documentation
 ---
 # **Component-Level Design Summary**
 
@@ -601,53 +653,4 @@ public class TemplateService
 
 ---
 
-## System Sequence Flow
 
-```mermaid
-sequenceDiagram
-    actor User
-    participant PWA
-    participant GC as Gatepass API
-    participant DC as Delivery Challan API
-    participant DB as Database
-    
-    User->>DC: Create Delivery Challan
-    DC->>DB: Save Challan
-    DB-->>DC: Challan ID: 201
-    
-    User->>GC: Create Gate Pass (Challan 201)
-    GC->>DB: Save Gate Pass with QR
-    DB-->>GC: Gate Pass ID: 301
-    
-    User->>PWA: Scan QR Code (301)
-    PWA->>GC: Update Status "In Transit"
-    GC->>DC: Update Challan Status
-    DC->>DB: Update OutDate/OutTime
-    DB-->>DC: Updated
-    DC-->>GC: Confirmed
-    GC-->>PWA: Success
-    
-    User->>PWA: Scan at Destination
-    PWA->>GC: Update Status "Delivered"
-    GC->>DC: Mark Delivered
-    DC->>DB: Final Update
-```
-
-### Workflow Steps
-
-1. **Challan Creation**: User creates delivery challan with truck and packaging details
-2. **Gate Pass**: Gate pass generated with QR code linked to challan
-3. **QR Scan**: PWA scans QR at checkpoint, updates gate pass status
-4. **Cascade Update**: Gate pass update triggers delivery challan status change
-5. **Completion**: Final scan marks delivery complete
-
----
-
-## Technical Stack
-
-- **.NET 8.0 Web API**: Backend framework
-- **Entity Framework Core 9.0**: ORM with SQL Server/MySQL support
-- **EPPlus 8.2.1**: Excel operations
-- **ClosedXML 0.95.1**: Excel generation
-- **QRCoder 1.6.0**: QR code generation
-- **Swashbuckle 6.6.2**: API documentation
