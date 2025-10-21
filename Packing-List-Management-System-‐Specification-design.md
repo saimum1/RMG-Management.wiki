@@ -2,7 +2,7 @@
 
 ## Introduction
 
-RMG Management is a logistics system for delivery operations, packaging management, and gatepass processing. The system provides workflow automation from packaging creation to delivery tracking with PWA integration for QR code scanning.
+Packing List Management System is a logistics system for delivery operations, packaging management, and gatepass processing. The system provides workflow automation from packaging creation to delivery tracking with PWA integration for QR code scanning.
 
 **System features:**
 - Delivery Challan generation
