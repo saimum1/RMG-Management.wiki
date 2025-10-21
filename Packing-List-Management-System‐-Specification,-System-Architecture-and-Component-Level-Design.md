@@ -156,6 +156,36 @@ Traditional gate management faces:
 
 </div>
 
+
+
+### Component Relationships
+
+<div align="center">
+
+```
+┌─────────────────┐         ┌──────────────────────┐
+│  GatepassHeader │────────▶│ DeliveryChallan      │
+│                 │  1:1    │                      │
+└─────────────────┘         └──────────────────────┘
+                                      │
+                                      │ 1:N
+                                      ▼
+                            ┌──────────────────────┐
+                            │  PackagingList       │
+                            └──────────────────────┘
+                                      │
+                        ┌─────────────┴─────────────┐
+                        │                           │
+                        ▼                           ▼
+              ┌──────────────────┐      ┌──────────────────┐
+              │    Template      │      │ DeclarationSetting│
+              └──────────────────┘      └──────────────────┘
+```
+
+</div>
+
+
+
 ### PWA Integration Flow
 
 <div align="center">
@@ -188,34 +218,6 @@ Traditional gate management faces:
 │     Database         │
 │   Status Updated     │
 └──────────────────────┘
-```
-
-</div>
-
-
-
-### Component Relationships
-
-<div align="center">
-
-```
-┌─────────────────┐         ┌──────────────────────┐
-│  GatepassHeader │────────▶│ DeliveryChallan      │
-│                 │  1:1    │                      │
-└─────────────────┘         └──────────────────────┘
-                                      │
-                                      │ 1:N
-                                      ▼
-                            ┌──────────────────────┐
-                            │  PackagingList       │
-                            └──────────────────────┘
-                                      │
-                        ┌─────────────┴─────────────┐
-                        │                           │
-                        ▼                           ▼
-              ┌──────────────────┐      ┌──────────────────┐
-              │    Template      │      │ DeclarationSetting│
-              └──────────────────┘      └──────────────────┘
 ```
 
 </div>
