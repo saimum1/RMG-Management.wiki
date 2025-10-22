@@ -551,7 +551,7 @@ public class GatepassService
 
 ---
 
-### 3. Liskov Substitution Principle (LSP)
+### 3. Interface segregation principle
 
 Database implementations are interchangeable.
 
@@ -642,6 +642,34 @@ Controllers depend on service abstractions.
 
 ```
 
+
+
+
+### 5. Liskov Substitution Principle
+
+Database implementations are interchangeable.
+
+```csharp
+
+var useServer = bool.Parse(Environment.GetEnvironmentVariable("USE_MYSQL") ?? "false");
+string connectionString = useServer
+    ? Environment.GetEnvironmentVariable("SERVER_DB_CONNECTION") ?? ""
+    : $"Server={Environment.GetEnvironmentVariable("LOCAL_DB_SERVER")};Database={Environment.GetEnvironmentVariable("LOCAL_DB_NAME")};User Id={Environment.GetEnvironmentVariable("LOCAL_DB_USER")};Password={Environment.GetEnvironmentVariable("LOCAL_DB_PASSWORD")};TrustServerCertificate=True;";
+
+builder.Services.AddDbContext<AppDBContext>(options =>
+{
+    if (useServer)
+    {
+        options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString));
+    }
+    else
+    {
+        options.UseSqlServer(connectionString)
+            .EnableSensitiveDataLogging(builder.Environment.IsDevelopment());
+    }
+});
+
+```
 ---
 
 
