@@ -556,22 +556,17 @@ public class GatepassService
 Database implementations are interchangeable.
 
 ```csharp
-// Configuration in Program.cs
-var useServer = bool.Parse(Environment.GetEnvironmentVariable("USE_MYSQL") ?? "false");
-string connectionString = useServer
-    ? Environment.GetEnvironmentVariable("SERVER_DB_CONNECTION") ?? ""
-    : $"Server={Environment.GetEnvironmentVariable("LOCAL_DB_SERVER")};...";
 
-builder.Services.AddDbContext<AppDBContext>(options =>
 {
-    if (useServer)
-        options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString));
-    else
-        options.UseSqlServer(connectionString);
-});
+    public interface IQRScanner
+    {
+        Task<bool> SyncGatepass(List<Guid> ids);
+    }
+}
+
 ```
 
-Services work with either database implementation through `AppDBContext` abstraction.
+
 
 
 ---
