@@ -651,23 +651,24 @@ Database implementations are interchangeable.
 
 ```csharp
 
-var useServer = bool.Parse(Environment.GetEnvironmentVariable("USE_MYSQL") ?? "false");
-string connectionString = useServer
-    ? Environment.GetEnvironmentVariable("SERVER_DB_CONNECTION") ?? ""
-    : $"Server={Environment.GetEnvironmentVariable("LOCAL_DB_SERVER")};Database={Environment.GetEnvironmentVariable("LOCAL_DB_NAME")};User Id={Environment.GetEnvironmentVariable("LOCAL_DB_USER")};Password={Environment.GetEnvironmentVariable("LOCAL_DB_PASSWORD")};TrustServerCertificate=True;";
+ public GatepassService(
+            AppDBContext context, 
+            ILogger<GatepassService> logger, 
+            IConfiguration configuration,
+            IQRScanner qrScanner)
+        {
+            _context = context;
+            _logger = logger;
+            _qrScanner = qrScanner;
+            
+            var useMySql = bool.Parse(Environment.GetEnvironmentVariable("USE_SERVER_SQL") ?? "false");
+            var connString = useMySql
+                ? Environment.GetEnvironmentVariable("SERVER_DB_CONNECTION") ?? ""
+                : $"Server={Environment.GetEnvironmentVariable("LOCAL_DB_SERVER")};Database={Environment.GetEnvironmentVariable("LOCAL_DB_NAME")};User Id={Environment.GetEnvironmentVariable("LOCAL_DB_USER")};Password={Environment.GetEnvironmentVariable("LOCAL_DB_PASSWORD")};TrustServerCertificate=True;";
 
-builder.Services.AddDbContext<AppDBContext>(options =>
-{
-    if (useServer)
-    {
-        options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString));
-    }
-    else
-    {
-        options.UseSqlServer(connectionString)
-            .EnableSensitiveDataLogging(builder.Environment.IsDevelopment());
-    }
-});
+            _db = new DbHelper(connString, useMySql);
+        }
+
 
 ```
 ---
