@@ -531,26 +531,20 @@ public class DeliveryChallanServiceCreation
 System is extensible without modifying existing code.
 
 ```csharp
-public interface IDocumentGenerator
+public interface DeclarationSettingService
 {
-    Task<byte[]> GenerateDocument(object data);
+    Task<byte[]> DeclarationSettingService(object data);
 }
 
-public class ExcelDocumentGenerator : IDocumentGenerator
+public class GatepassService 
 {
-    public async Task<byte[]> GenerateDocument(object data)
+    public async Task<byte[]> GatepassService(object data)
     {
         // Excel generation using EPPlus
     }
 }
 
-public class PdfDocumentGenerator : IDocumentGenerator
-{
-    public async Task<byte[]> GenerateDocument(object data)
-    {
-        // PDF generation
-    }
-}
+
 ```
 
 **Application**: Template system allows new templates without code modification. Database providers switchable through configuration.
@@ -587,27 +581,70 @@ Services work with either database implementation through `AppDBContext` abstrac
 Controllers depend on service abstractions.
 
 ```csharp
-public class GatepassController : ControllerBase
-{
-    private readonly GatepassService _gatepassService;
-    
-    public GatepassController(GatepassService gatepassService)
-    {
-        _gatepassService = gatepassService;
-    }
-    
-    [HttpPost]
-    public async Task<IActionResult> Create([FromBody] GatepassHeaderDto dto)
-    {
-        var result = await _gatepassService.CreateGatepassAsync(dto);
-        return Ok(result);
-    }
-}
 
-// Dependency injection registration
-builder.Services.AddScoped<GatepassService>();
-builder.Services.AddScoped<DeliveryChallanServiceCreation>();
-builder.Services.AddScoped<TruckService>();
+
+    // Services/IGatepssScanner.cs
+    public class IGatepssScanner
+    {
+        private readonly AppDBContext _context;
+        private readonly ILogger<IGatepssScanner> _logger;
+        private readonly DbHelper _db;
+
+
+        public IGatepssScanner(AppDBContext context, ILogger<IGatepssScanner> logger)
+        {
+            _context = context;
+            _logger = logger;
+            var useMySql = bool.Parse(Environment.GetEnvironmentVariable("USE_SERVER_SQL") ?? "false");
+            var connString = useMySql
+                ? Environment.GetEnvironmentVariable("SERVER_DB_CONNECTION") ?? ""
+                : $"Server={Environment.GetEnvironmentVariable("LOCAL_DB_SERVER")};Database={Environment.GetEnvironmentVariable("LOCAL_DB_NAME")};User Id={Environment.GetEnvironmentVariable("LOCAL_DB_USER")};Password={Environment.GetEnvironmentVariable("LOCAL_DB_PASSWORD")};TrustServerCertificate=True;";
+
+            _db = new DbHelper(connString, useMySql);
+
+        }
+
+
+        // Services/SyncGatepass.cs
+    public async Task<bool> SyncGatepass(List<Guid> ids)
+        {
+            if (ids == null || ids.Count == 0)
+                return false;
+
+            var currentDate = DateTime.Now.ToString("yyyy-MM-dd");
+            var currentTime = DateTime.Now.ToString("HH:mm");
+
+            // Build parameter placeholders: @id0, @id1, ...
+            var inParams = string.Join(", ", ids.Select((_, i) => $"@id{i}"));
+
+            // Build the query
+            var sql = $@"
+            UPDATE DeliveryChallanHeaderCreation
+            SET OutDate = @OutDate,
+                OutTime = @OutTime
+            WHERE Id IN ({inParams})";
+
+            // Build parameters array
+            var parameters = ids.Select((id, i) => ($"@id{i}", (object)id)).ToList();
+            parameters.Add(("@OutDate", currentDate));
+            parameters.Add(("@OutTime", currentTime));
+
+            try
+            {
+                int rows = await _db.ExecuteAsync(sql, parameters.ToArray());
+                return rows > 0;
+            }
+            catch (Exception ex)
+            {
+                // Log error
+                Console.WriteLine($"Error syncing gatepasses: {ex}");
+                return false;
+            }
+        }
+
+       
+    }
+
 ```
 
 ---
